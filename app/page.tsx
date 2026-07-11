@@ -1,65 +1,133 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { ReassuranceStrip } from "@/components/sections/ReassuranceStrip";
+import { WhenToConsult } from "@/components/sections/WhenToConsult";
+import { DoctorPreview } from "@/components/sections/DoctorPreview";
+import { ServicesPreview } from "@/components/sections/ServicesPreview";
+import { CareProcess } from "@/components/sections/CareProcess";
+import { ConditionsSection } from "@/components/sections/ConditionsSection";
+import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { ResourcesPreview } from "@/components/sections/ResourcesPreview";
+import { FAQSection } from "@/components/sections/FAQSection";
+import { FinalCTA } from "@/components/sections/FinalCTA";
+import { EmergencyNotice } from "@/components/ui/EmergencyNotice";
+import { CLINIC, SITE } from "@/lib/constants";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "Pediatric Neurologist in New Delhi | Little Minds Clinic",
+  description:
+    "Compassionate pediatric neurology consultations for seizures, developmental concerns, headaches, movement disorders, and other childhood neurological conditions in New Delhi.",
+  openGraph: {
+    title: "Pediatric Neurologist in New Delhi | Little Minds Clinic",
+    description:
+      "Compassionate pediatric neurology consultations for seizures, developmental concerns, headaches, movement disorders, and other childhood neurological conditions in New Delhi.",
+    url: SITE.url,
+  },
+  alternates: {
+    canonical: SITE.url,
+  },
+};
+
+// Structured data for homepage
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalClinic",
+      "@id": `${SITE.url}/#clinic`,
+      name: CLINIC.name,
+      description: SITE.description,
+      url: SITE.url,
+      telephone: CLINIC.contact.phone,
+      email: CLINIC.contact.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "24 Wellness Avenue, Vasant Vihar",
+        addressLocality: "New Delhi",
+        addressRegion: "Delhi",
+        postalCode: CLINIC.contact.pin,
+        addressCountry: "IN",
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "18:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Saturday",
+          opens: "09:00",
+          closes: "14:00",
+        },
+      ],
+      medicalSpecialty: "Pediatric Neurology",
+    },
+    {
+      "@type": "Physician",
+      "@id": `${SITE.url}/#doctor`,
+      name: CLINIC.doctor.name,
+      description:
+        "Consultant Neuropediatrician and Pediatric Neurologist specializing in childhood epilepsy, developmental assessment, and neurological care for children.",
+      medicalSpecialty: "Pediatric Neurology",
+      worksFor: { "@id": `${SITE.url}/#clinic` },
+      hasCredential: CLINIC.doctor.qualifications,
+      knowsLanguage: CLINIC.doctor.languages,
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What does a neuropediatrician treat?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "A neuropediatrician specialises in diagnosing and managing conditions affecting the brain, spinal cord, muscles, and nerves in children, including epilepsy, developmental delay, headaches, movement disorders, and neuromuscular conditions.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "When should my child see a pediatric neurologist?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Consider a neurological evaluation if your child has recurrent seizures, significant developmental delay or regression, frequent headaches, persistent weakness, or any neurological symptom that concerns you or your pediatrician.",
+          },
+        },
+      ],
+    },
+  ],
+};
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <HeroSection />
+      <ReassuranceStrip />
+      <WhenToConsult />
+      <DoctorPreview />
+      <ServicesPreview />
+      <CareProcess />
+      <ConditionsSection />
+      <WhyChooseUs />
+      <TestimonialsSection />
+      <ResourcesPreview />
+      <FAQSection />
+      <FinalCTA />
+
+      {/* Emergency Notice */}
+      <section className="py-10 bg-[#FCFDFD] border-t border-[#DDEAE8]" aria-label="Emergency information">
+        <div className="container-clinic">
+          <EmergencyNotice variant="card" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }

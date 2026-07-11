@@ -1,0 +1,59 @@
+import Link from "next/link";
+import { AlertCircle } from "lucide-react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { MedicalDisclaimer } from "@/components/ui/MedicalDisclaimer";
+
+const signs = [
+  "Delayed developmental milestones (speech, walking, social skills)",
+  "Recurrent seizures or unusual movement episodes",
+  "Frequent or severe headaches affecting daily activities",
+  "Difficulty walking, poor balance, or coordination problems",
+  "Sudden changes in behaviour, awareness, or personality",
+  "Learning or attention difficulties affecting school performance",
+  "Muscle weakness or unexplained fatigue",
+  "Unexplained episodes of staring or loss of awareness",
+];
+
+export function WhenToConsult() {
+  return (
+    <section className="py-16 sm:py-20 bg-[#FCFDFD]" aria-labelledby="when-consult-heading">
+      <div className="container-clinic">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <SectionHeading
+              badge="Warning Signs"
+              title="Not sure whether your child needs a neurological evaluation?"
+              subtitle="These are some of the signs that may indicate it is worth speaking with a specialist. They do not necessarily mean a serious condition is present."
+              align="left"
+            />
+            <div className="mt-8">
+              <MedicalDisclaimer
+                text="These signs do not always indicate a neurological disorder. A qualified medical professional should evaluate persistent or concerning symptoms. This list is for educational guidance only."
+              />
+            </div>
+            <div className="mt-6">
+              <Link
+                href="/conditions"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#3C8D8B] text-white rounded-xl text-sm font-600 hover:bg-[#246967] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] focus-visible:ring-offset-2"
+              >
+                View Conditions We Evaluate
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3">
+            {signs.map((sign, index) => (
+              <div
+                key={index}
+                className="flex items-start gap-3 p-4 bg-white border border-[#DDEAE8] rounded-xl hover:border-[#3C8D8B]/30 hover:bg-[#EAF7F4]/30 transition-all duration-200"
+              >
+                <AlertCircle className="w-4 h-4 text-[#3C8D8B] mt-0.5 shrink-0" aria-hidden="true" />
+                <p className="text-sm text-[#5E7072] leading-relaxed">{sign}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
