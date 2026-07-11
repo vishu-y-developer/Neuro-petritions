@@ -16,7 +16,7 @@ const signs = [
 
 export function WhenToConsult() {
   return (
-    <section className="py-16 sm:py-20 bg-[#FCFDFD]" aria-labelledby="when-consult-heading">
+    <section className="py-16 sm:py-20 bg-[#F2F7FC] border-b border-[#DCE8E7]" aria-labelledby="when-consult-heading">
       <div className="container-clinic">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -34,7 +34,7 @@ export function WhenToConsult() {
             <div className="mt-6">
               <Link
                 href="/conditions"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#3C8D8B] text-white rounded-xl text-sm font-600 hover:bg-[#246967] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#146C6E] text-white rounded-xl text-sm font-600 hover:bg-[#0F595B] hover:translate-y-[-1px] active:translate-y-[0px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] focus-visible:ring-offset-2 shadow-md hover:shadow-lg"
               >
                 View Conditions We Evaluate
               </Link>
@@ -45,10 +45,10 @@ export function WhenToConsult() {
             {signs.map((sign, index) => (
               <div
                 key={index}
-                className="flex items-start gap-3 p-4 bg-white border border-[#DDEAE8] rounded-xl hover:border-[#3C8D8B]/30 hover:bg-[#EAF7F4]/30 transition-all duration-200"
+                className="flex items-start gap-3 p-4 bg-white border border-[#DCE8E7] rounded-xl hover:border-[#146C6E]/40 hover:bg-[#DDF3F1]/40 transition-all duration-200 shadow-sm"
               >
-                <AlertCircle className="w-4 h-4 text-[#3C8D8B] mt-0.5 shrink-0" aria-hidden="true" />
-                <p className="text-sm text-[#5E7072] leading-relaxed">{sign}</p>
+                <AlertCircle className="w-4 h-4 text-[#146C6E] mt-0.5 shrink-0" aria-hidden="true" />
+                <p className="text-sm text-[#4F6465] leading-relaxed">{sign}</p>
               </div>
             ))}
           </div>

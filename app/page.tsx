@@ -123,7 +123,7 @@ export default function HomePage() {
       <FinalCTA />
 
       {/* Emergency Notice */}
-      <section className="py-10 bg-[#FCFDFD] border-t border-[#DDEAE8]" aria-label="Emergency information">
+      <section className="py-10 bg-[#FFFDF9] border-t border-[#DCE8E7]" aria-label="Emergency information">
         <div className="container-clinic">
           <EmergencyNotice variant="card" />
         </div>

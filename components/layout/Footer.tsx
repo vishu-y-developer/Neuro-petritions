@@ -55,9 +55,9 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-[#203234] text-white" role="contentinfo">
+    <footer className="bg-[#123B3C] text-white" role="contentinfo">
       {/* Portfolio disclaimer banner */}
-      <div className="bg-[#246967]/30 border-b border-white/10">
+      <div className="bg-[#0F595B]/30 border-b border-white/5">
         <div className="container-clinic py-2">
           <p className="text-center text-xs text-white/60">
             ⚠ This website is a fictional portfolio project created for demonstration purposes. It does not represent a real medical provider.
@@ -70,8 +70,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5 mb-4 group w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] rounded-lg">
-              <div className="w-9 h-9 bg-gradient-to-br from-[#3C8D8B] to-[#246967] rounded-xl flex items-center justify-center">
+            <Link href="/" className="flex items-center gap-2.5 mb-4 group w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] rounded-lg">
+              <div className="w-9 h-9 bg-gradient-to-br from-[#146C6E] to-[#0F595B] rounded-xl flex items-center justify-center">
                 <Brain className="w-5 h-5 text-white" aria-hidden="true" />
               </div>
               <div>
@@ -89,7 +89,7 @@ export function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#3C8D8B] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B]"
+                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#146C6E] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E]"
                 >
                   {icon}
                 </a>
@@ -105,14 +105,14 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/60 hover:text-[#3C8D8B] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3C8D8B] rounded"
+                    className="text-sm text-white/60 hover:text-[#DDF3F1] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#146C6E] rounded"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/appointment" className="text-sm text-[#3C8D8B] hover:text-[#4fa8a6] font-600 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3C8D8B] rounded">
+                <Link href="/appointment" className="text-sm text-[#DDF3F1] hover:text-white font-600 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#146C6E] rounded">
                   Book Appointment →
                 </Link>
               </li>
@@ -127,7 +127,7 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     href={`/services#${service.slug}`}
-                    className="text-sm text-white/60 hover:text-[#3C8D8B] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3C8D8B] rounded"
+                    className="text-sm text-white/60 hover:text-[#DDF3F1] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#146C6E] rounded"
                   >
                     {service.title}
                   </Link>
@@ -141,26 +141,26 @@ export function Footer() {
             <h3 className="text-sm font-700 text-white uppercase tracking-wider mb-4">Contact</h3>
             <ul className="space-y-3.5" role="list">
               <li>
-                <a href={CLINIC.contact.phoneHref} className="flex gap-3 text-sm text-white/60 hover:text-[#3C8D8B] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3C8D8B] rounded">
-                  <Phone className="w-4 h-4 mt-0.5 shrink-0 text-[#3C8D8B]" aria-hidden="true" />
+                <a href={CLINIC.contact.phoneHref} className="flex gap-3 text-sm text-white/60 hover:text-[#DDF3F1] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#146C6E] rounded">
+                  <Phone className="w-4 h-4 mt-0.5 shrink-0 text-[#DDF3F1]" aria-hidden="true" />
                   <span>{CLINIC.contact.phone}</span>
                 </a>
               </li>
               <li>
-                <a href={CLINIC.contact.emailHref} className="flex gap-3 text-sm text-white/60 hover:text-[#3C8D8B] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3C8D8B] rounded">
-                  <Mail className="w-4 h-4 mt-0.5 shrink-0 text-[#3C8D8B]" aria-hidden="true" />
+                <a href={CLINIC.contact.emailHref} className="flex gap-3 text-sm text-white/60 hover:text-[#DDF3F1] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#146C6E] rounded">
+                  <Mail className="w-4 h-4 mt-0.5 shrink-0 text-[#DDF3F1]" aria-hidden="true" />
                   <span className="break-all">{CLINIC.contact.email}</span>
                 </a>
               </li>
               <li>
                 <div className="flex gap-3 text-sm text-white/60">
-                  <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#3C8D8B]" aria-hidden="true" />
+                  <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#DDF3F1]" aria-hidden="true" />
                   <span>{CLINIC.contact.address}</span>
                 </div>
               </li>
               <li>
                 <div className="flex gap-3 text-sm text-white/60">
-                  <Clock className="w-4 h-4 mt-0.5 shrink-0 text-[#3C8D8B]" aria-hidden="true" />
+                  <Clock className="w-4 h-4 mt-0.5 shrink-0 text-[#DDF3F1]" aria-hidden="true" />
                   <div className="space-y-1">
                     {CLINIC.hours.map((h) => (
                       <div key={h.day}>
@@ -168,7 +168,7 @@ export function Footer() {
                         <span>{h.time}</span>
                       </div>
                     ))}
-                    <p className="text-xs text-white/30 mt-1">*Demo clinic timings</p>
+                    <p className="text-xs text-white/35 mt-1">*Demo clinic timings</p>
                   </div>
                 </div>
               </li>
@@ -185,13 +185,13 @@ export function Footer() {
               © {currentYear} {CLINIC.name}. All rights reserved. Portfolio demo project.
             </p>
             <div className="flex items-center gap-4 flex-wrap justify-center">
-              <Link href="/privacy-policy" className="text-xs text-white/40 hover:text-white/70 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3C8D8B] rounded">
+              <Link href="/privacy-policy" className="text-xs text-white/40 hover:text-white/70 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#146C6E] rounded">
                 Privacy Policy
               </Link>
-              <Link href="/disclaimer" className="text-xs text-white/40 hover:text-white/70 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3C8D8B] rounded">
+              <Link href="/disclaimer" className="text-xs text-white/40 hover:text-white/70 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#146C6E] rounded">
                 Medical Disclaimer
               </Link>
-              <Link href="/appointment" className="text-xs text-white/40 hover:text-white/70 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3C8D8B] rounded">
+              <Link href="/appointment" className="text-xs text-white/40 hover:text-white/70 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#146C6E] rounded">
                 Book Appointment
               </Link>
             </div>

@@ -5,10 +5,14 @@ import { CLINIC } from "@/lib/constants";
 export function FinalCTA() {
   return (
     <section
-      className="py-16 sm:py-20 bg-gradient-to-br from-[#3C8D8B] to-[#246967]"
+      className="relative py-16 sm:py-20 bg-gradient-to-br from-[#146C6E] to-[#0F595B] overflow-hidden"
       aria-labelledby="final-cta-heading"
     >
-      <div className="container-clinic text-center">
+      {/* Decorative organic glow circles */}
+      <div className="absolute -top-12 -left-12 w-64 h-64 rounded-full bg-[#FFB59F]/10 blur-3xl pointer-events-none" aria-hidden="true" />
+      <div className="absolute -bottom-12 -right-12 w-64 h-64 rounded-full bg-[#DDF3F1]/10 blur-3xl pointer-events-none" aria-hidden="true" />
+
+      <div className="container-clinic text-center relative z-10">
         <p className="text-sm font-600 text-white/70 uppercase tracking-widest mb-4">
           We&apos;re here to help
         </p>
@@ -25,14 +29,14 @@ export function FinalCTA() {
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             href="/appointment"
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#3C8D8B] rounded-xl font-700 text-sm sm:text-base hover:bg-[#EAF7F4] transition-colors shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#3C8D8B]"
+            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#146C6E] rounded-xl font-700 text-sm sm:text-base hover:bg-[#DDF3F1] transition-colors shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#146C6E]"
           >
             <CalendarCheck className="w-5 h-5" aria-hidden="true" />
             Request Appointment
           </Link>
           <a
             href={CLINIC.contact.phoneHref}
-            className="inline-flex items-center gap-2 px-7 py-3.5 border-2 border-white/40 text-white rounded-xl font-700 text-sm sm:text-base hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#3C8D8B]"
+            className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#F47C6C] text-white rounded-xl font-700 text-sm sm:text-base hover:bg-[#DE6658] transition-all duration-200 shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#146C6E]"
           >
             <Phone className="w-5 h-5" aria-hidden="true" />
             Call the Clinic

@@ -18,11 +18,11 @@ export default function PrivacyPolicyPage() {
         breadcrumbs={[{ label: "Privacy Policy" }]}
         variant="default"
       />
-      <section className="py-14 bg-white">
+      <section className="py-14 bg-[#FFFDF9] border-b border-[#DCE8E7]">
         <div className="container-clinic max-w-3xl">
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-8">
-            <p className="text-sm text-amber-800">
-              <strong>Portfolio Project Notice:</strong> This is a fictional website created for demonstration purposes only. No real patient data is collected or processed. The privacy policy below is a sample template and must be reviewed by a legal professional before use in any real-world context.
+          <div className="bg-[#FFF2C9] border border-[#146C6E]/20 rounded-xl p-4 mb-8">
+            <p className="text-sm text-[#4F6465]">
+              <strong className="text-[#146C6E]">Portfolio Project Notice:</strong> This is a fictional website created for demonstration purposes only. No real patient data is collected or processed. The privacy policy below is a sample template and must be reviewed by a legal professional before use in any real-world context.
             </p>
           </div>
 

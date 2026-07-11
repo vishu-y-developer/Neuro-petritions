@@ -25,20 +25,20 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
             key={faq.id}
             className={`border rounded-xl overflow-hidden transition-all duration-200 ${
               isOpen
-                ? "border-[#3C8D8B]/40 shadow-md shadow-[#3C8D8B]/5"
-                : "border-[#DDEAE8] hover:border-[#3C8D8B]/30"
+                ? "border-[#146C6E]/40 shadow-sm shadow-[#146C6E]/5"
+                : "border-[#DCE8E7] hover:border-[#146C6E]/30"
             }`}
             role="listitem"
           >
             <button
               id={`faq-btn-${faq.id}`}
-              className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left bg-white hover:bg-[#EAF7F4]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3C8D8B]"
+              className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left bg-white hover:bg-[#DDF3F1]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#146C6E]"
               onClick={() => toggle(faq.id)}
               aria-expanded={isOpen}
               aria-controls={`faq-panel-${faq.id}`}
             >
               <span
-                className="text-sm sm:text-base font-600 text-[#203234] leading-snug"
+                className="text-sm sm:text-base font-600 text-[#163334] leading-snug"
                 style={{ fontFamily: "var(--font-jakarta)" }}
               >
                 {faq.question}
@@ -49,7 +49,7 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
                 className="shrink-0 mt-0.5"
               >
                 <ChevronDown
-                  className={`w-5 h-5 transition-colors ${isOpen ? "text-[#3C8D8B]" : "text-[#8fa5a8]"}`}
+                  className={`w-5 h-5 transition-colors ${isOpen ? "text-[#146C6E]" : "text-[#7A8D8E]"}`}
                   aria-hidden="true"
                 />
               </motion.div>
@@ -69,8 +69,8 @@ export function FAQAccordion({ faqs }: FAQAccordionProps) {
                   style={{ overflow: "hidden" }}
                 >
                   <div className="px-5 pb-5 pt-1 bg-white">
-                    <div className="h-px bg-[#DDEAE8] mb-4" aria-hidden="true" />
-                    <p className="text-sm sm:text-base text-[#5E7072] leading-relaxed">
+                    <div className="h-px bg-[#DCE8E7] mb-4" aria-hidden="true" />
+                    <p className="text-sm sm:text-base text-[#4F6465] leading-relaxed">
                       {faq.answer}
                     </p>
                   </div>

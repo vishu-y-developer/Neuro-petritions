@@ -28,7 +28,7 @@ export function SectionHeading({
       )}
       <h2
         className={cn(
-          "text-3xl sm:text-4xl font-800 text-[#203234] leading-tight tracking-tight",
+          "text-3xl sm:text-4xl font-800 text-[#163334] leading-tight tracking-tight",
           align === "center" ? "max-w-2xl mx-auto" : "max-w-xl",
           titleClassName
         )}
@@ -39,7 +39,7 @@ export function SectionHeading({
       {subtitle && (
         <p
           className={cn(
-            "text-base sm:text-lg text-[#5E7072] leading-relaxed",
+            "text-base sm:text-lg text-[#4F6465] leading-relaxed",
             align === "center" ? "max-w-2xl mx-auto" : "max-w-xl"
           )}
         >

@@ -8,35 +8,35 @@ const items = [
     icon: MessageCircle,
     title: "Clear Explanations",
     description: "Complex neurological findings are explained in plain language families can understand.",
-    color: "bg-[#EAF7F4]",
-    iconColor: "text-[#3C8D8B]",
+    color: "bg-[#DDF3F1]",
+    iconColor: "text-[#146C6E]",
   },
   {
     icon: Stethoscope,
     title: "Compassionate Consultations",
     description: "Every child and family is treated with patience, respect, and individual attention.",
-    color: "bg-[#EAF4FA]",
-    iconColor: "text-[#3b82f6]",
+    color: "bg-[#EAF3FF]",
+    iconColor: "text-[#4A7BD0]",
   },
   {
     icon: FileText,
     title: "Individual Care Plans",
     description: "Treatment and follow-up is tailored to each child's specific profile and needs.",
-    color: "bg-[#FCEDE5]",
-    iconColor: "text-[#e07a5f]",
+    color: "bg-[#FFF5F0]",
+    iconColor: "text-[#F47C6C]",
   },
   {
     icon: Users,
     title: "Ongoing Family Support",
     description: "Families receive guidance and resources to support their child at home and at school.",
-    color: "bg-[#F2EEFA]",
-    iconColor: "text-[#7c5cbf]",
+    color: "bg-[#EEE9FF]",
+    iconColor: "text-[#146C6E]",
   },
 ];
 
 export function ReassuranceStrip() {
   return (
-    <section className="bg-white border-b border-[#DDEAE8] py-10" aria-label="Our approach to care">
+    <section className="bg-[#FFFDF9] border-b border-[#DCE8E7] py-12" aria-label="Our approach to care">
       <div className="container-clinic">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {items.map(({ icon: Icon, title, description, color, iconColor }, index) => (
@@ -52,10 +52,10 @@ export function ReassuranceStrip() {
                 <Icon className={`w-5 h-5 ${iconColor}`} aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-sm font-700 text-[#203234] mb-1" style={{ fontFamily: "var(--font-jakarta)" }}>
+                <h3 className="text-sm font-700 text-[#163334] mb-1" style={{ fontFamily: "var(--font-jakarta)" }}>
                   {title}
                 </h3>
-                <p className="text-xs text-[#5E7072] leading-relaxed">{description}</p>
+                <p className="text-xs text-[#4F6465] leading-relaxed">{description}</p>
               </div>
             </motion.div>
           ))}

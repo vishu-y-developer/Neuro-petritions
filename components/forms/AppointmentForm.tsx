@@ -37,7 +37,7 @@ const childAgeOptions = [
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <p className="mt-1.5 text-xs text-[#C85B5B] flex items-center gap-1" role="alert">
+    <p className="mt-1.5 text-xs text-[#F47C6C] flex items-center gap-1" role="alert">
       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       {message}
     </p>
@@ -46,15 +46,15 @@ function FieldError({ message }: { message?: string }) {
 
 function Label({ htmlFor, children, required }: { htmlFor: string; children: React.ReactNode; required?: boolean }) {
   return (
-    <label htmlFor={htmlFor} className="block text-sm font-600 text-[#203234] mb-1.5">
+    <label htmlFor={htmlFor} className="block text-sm font-600 text-[#163334] mb-1.5">
       {children}
-      {required && <span className="text-[#C85B5B] ml-0.5" aria-label="required">*</span>}
+      {required && <span className="text-[#F47C6C] ml-0.5" aria-label="required">*</span>}
     </label>
   );
 }
 
-const inputClass = "w-full px-4 py-2.5 border border-[#DDEAE8] rounded-xl text-sm text-[#203234] placeholder:text-[#8fa5a8] focus:outline-none focus:ring-2 focus:ring-[#3C8D8B] focus:border-transparent bg-white transition-colors";
-const inputErrorClass = "border-[#C85B5B] focus:ring-[#C85B5B]";
+const inputClass = "w-full px-4 py-2.5 border border-[#DCE8E7] rounded-xl text-sm text-[#163334] placeholder:text-[#7A8D8E] focus:outline-none focus:ring-2 focus:ring-[#146C6E] focus:border-transparent bg-white transition-colors shadow-sm";
+const inputErrorClass = "border-[#F47C6C] focus:ring-[#F47C6C]";
 
 export function AppointmentForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -88,21 +88,21 @@ export function AppointmentForm() {
   if (status === "success") {
     return (
       <div className="text-center py-12 px-6">
-        <div className="w-16 h-16 bg-[#EAF7F4] rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <CheckCircle className="w-8 h-8 text-[#3C8C68]" aria-hidden="true" />
+        <div className="w-16 h-16 bg-[#DDF3F1] rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[#BFD7D5]/40 shadow-sm">
+          <CheckCircle className="w-8 h-8 text-[#146C6E]" aria-hidden="true" />
         </div>
-        <h3 className="text-xl font-700 text-[#203234] mb-2" style={{ fontFamily: "var(--font-jakarta)" }}>
+        <h3 className="text-xl font-700 text-[#163334] mb-2" style={{ fontFamily: "var(--font-jakarta)" }}>
           Request received
         </h3>
-        <p className="text-sm text-[#5E7072] mb-6 max-w-sm mx-auto leading-relaxed">
+        <p className="text-sm text-[#4F6465] mb-6 max-w-sm mx-auto leading-relaxed">
           Thank you for your appointment request. Our team will contact you within 1–2 business days to confirm availability.
         </p>
-        <p className="text-xs text-[#8fa5a8] mb-5 italic">
+        <p className="text-xs text-[#7A8D8E] mb-5 italic">
           This is a demo submission. No actual data was sent or stored.
         </p>
         <button
           onClick={() => setStatus("idle")}
-          className="px-5 py-2.5 bg-[#3C8D8B] text-white rounded-xl text-sm font-600 hover:bg-[#246967] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] focus-visible:ring-offset-2"
+          className="px-5 py-2.5 bg-[#146C6E] text-white rounded-xl text-sm font-600 hover:bg-[#0F595B] hover:translate-y-[-1px] active:translate-y-[0px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] focus-visible:ring-offset-2 shadow-md hover:shadow-lg"
         >
           Submit another request
         </button>
@@ -117,9 +117,9 @@ export function AppointmentForm() {
       aria-label="Appointment request form"
     >
       {/* Privacy notice */}
-      <div className="mb-6 p-4 bg-[#EAF4FA] border border-[#3C8D8B]/20 rounded-xl">
-        <p className="text-xs text-[#5E7072] leading-relaxed">
-          <strong className="text-[#203234]">Please note:</strong> Submitting this form does not confirm an appointment. The clinic team will contact you to verify availability. Please avoid submitting emergency or highly sensitive medical information through this form.
+      <div className="mb-6 p-4 bg-[#F2F7FC] border border-[#BFD7D5]/40 rounded-xl">
+        <p className="text-xs text-[#4F6465] leading-relaxed">
+          <strong className="text-[#163334]">Please note:</strong> Submitting this form does not confirm an appointment. The clinic team will contact you to verify availability. Please avoid submitting emergency or highly sensitive medical information through this form.
         </p>
       </div>
 
@@ -278,11 +278,11 @@ export function AppointmentForm() {
         {/* File Upload Placeholder */}
         <div className="sm:col-span-2">
           <Label htmlFor="medicalReport">Medical Report Upload (Optional)</Label>
-          <div className="border-2 border-dashed border-[#DDEAE8] rounded-xl p-6 text-center bg-[#FCFDFD]">
-            <p className="text-sm text-[#8fa5a8]">
+          <div className="border-2 border-dashed border-[#DCE8E7] rounded-xl p-6 text-center bg-white">
+            <p className="text-sm text-[#7A8D8E]">
               File upload will be available after connecting a backend service.
             </p>
-            <p className="text-xs text-[#8fa5a8] mt-1 italic">
+            <p className="text-xs text-[#7A8D8E] mt-1 italic">
               Please bring physical copies or digital files on your device to the appointment.
             </p>
           </div>
@@ -294,12 +294,12 @@ export function AppointmentForm() {
             <input
               id="consent"
               type="checkbox"
-              className="mt-0.5 w-4 h-4 rounded border-[#DDEAE8] text-[#3C8D8B] focus:ring-[#3C8D8B] cursor-pointer"
+              className="mt-0.5 w-4 h-4 rounded border-[#DCE8E7] text-[#146C6E] focus:ring-[#146C6E] cursor-pointer"
               {...register("consent")}
               aria-invalid={!!errors.consent}
             />
-            <label htmlFor="consent" className="text-sm text-[#5E7072] cursor-pointer leading-relaxed">
-              I understand that submitting this form does not confirm an appointment. The clinic will contact me to verify availability and scheduling. <span className="text-[#C85B5B]">*</span>
+            <label htmlFor="consent" className="text-sm text-[#4F6465] cursor-pointer leading-relaxed">
+              I understand that submitting this form does not confirm an appointment. The clinic will contact me to verify availability and scheduling. <span className="text-[#F47C6C]">*</span>
             </label>
           </div>
           <FieldError message={errors.consent?.message} />
@@ -311,16 +311,16 @@ export function AppointmentForm() {
             <input
               id="privacyAck"
               type="checkbox"
-              className="mt-0.5 w-4 h-4 rounded border-[#DDEAE8] text-[#3C8D8B] focus:ring-[#3C8D8B] cursor-pointer"
+              className="mt-0.5 w-4 h-4 rounded border-[#DCE8E7] text-[#146C6E] focus:ring-[#146C6E] cursor-pointer"
               {...register("privacyAck")}
               aria-invalid={!!errors.privacyAck}
             />
-            <label htmlFor="privacyAck" className="text-sm text-[#5E7072] cursor-pointer leading-relaxed">
+            <label htmlFor="privacyAck" className="text-sm text-[#4F6465] cursor-pointer leading-relaxed">
               I have read and understood the{" "}
-              <a href="/privacy-policy" className="text-[#3C8D8B] underline hover:text-[#246967]" target="_blank" rel="noopener noreferrer">
+              <a href="/privacy-policy" className="text-[#146C6E] underline hover:text-[#0F595B]" target="_blank" rel="noopener noreferrer">
                 Privacy Policy
               </a>{" "}
-              and consent to the clinic using the information provided to respond to my enquiry. <span className="text-[#C85B5B]">*</span>
+              and consent to the clinic using the information provided to respond to my enquiry. <span className="text-[#F47C6C]">*</span>
             </label>
           </div>
           <FieldError message={errors.privacyAck?.message} />
@@ -329,11 +329,11 @@ export function AppointmentForm() {
 
       {/* Error state */}
       {status === "error" && (
-        <div className="mt-4 p-4 bg-[#FEF2F2] border border-[#C85B5B]/30 rounded-xl flex items-start gap-3" role="alert">
-          <AlertCircle className="w-5 h-5 text-[#C85B5B] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="mt-4 p-4 bg-[#FFF5F0] border border-[#F47C6C]/30 rounded-xl flex items-start gap-3" role="alert">
+          <AlertCircle className="w-5 h-5 text-[#F47C6C] shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <p className="text-sm font-600 text-[#7f1d1d]">Submission failed</p>
-            <p className="text-xs text-[#991b1b] mt-0.5">
+            <p className="text-sm font-700 text-[#163334]">Submission failed</p>
+            <p className="text-xs text-[#4F6465] mt-0.5">
               There was an error submitting your request. Please try again or contact the clinic directly by phone.
             </p>
           </div>
@@ -345,7 +345,7 @@ export function AppointmentForm() {
         <button
           type="submit"
           disabled={isSubmitting || status === "loading"}
-          className="w-full sm:w-auto px-8 py-3 bg-[#3C8D8B] text-white rounded-xl font-600 text-sm hover:bg-[#246967] transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] focus-visible:ring-offset-2"
+          className="w-full sm:w-auto px-8 py-3 bg-[#146C6E] text-white rounded-xl font-600 text-sm hover:bg-[#0F595B] hover:translate-y-[-1px] active:translate-y-[0px] transition-all duration-200 shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] focus-visible:ring-offset-2"
           aria-busy={isSubmitting || status === "loading"}
         >
           {(isSubmitting || status === "loading") ? (
@@ -359,8 +359,8 @@ export function AppointmentForm() {
         </button>
       </div>
 
-      <p className="mt-3 text-xs text-[#8fa5a8]">
-        Fields marked with <span className="text-[#C85B5B]">*</span> are required.
+      <p className="mt-3 text-xs text-[#7A8D8E]">
+        Fields marked with <span className="text-[#F47C6C]">*</span> are required.
       </p>
     </form>
   );

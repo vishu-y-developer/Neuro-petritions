@@ -7,13 +7,13 @@ import { contactSchema, type ContactFormData } from "@/lib/validation";
 import { CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 
 const inputClass =
-  "w-full px-4 py-2.5 border border-[#DDEAE8] rounded-xl text-sm text-[#203234] placeholder:text-[#8fa5a8] focus:outline-none focus:ring-2 focus:ring-[#3C8D8B] focus:border-transparent bg-white transition-colors";
-const inputErrorClass = "border-[#C85B5B] focus:ring-[#C85B5B]";
+  "w-full px-4 py-2.5 border border-[#DCE8E7] rounded-xl text-sm text-[#163334] placeholder:text-[#7A8D8E] focus:outline-none focus:ring-2 focus:ring-[#146C6E] focus:border-transparent bg-white transition-colors shadow-sm";
+const inputErrorClass = "border-[#F47C6C] focus:ring-[#F47C6C]";
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <p className="mt-1.5 text-xs text-[#C85B5B] flex items-center gap-1" role="alert">
+    <p className="mt-1.5 text-xs text-[#F47C6C] flex items-center gap-1" role="alert">
       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       {message}
     </p>
@@ -46,15 +46,15 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div className="text-center py-10">
-        <div className="w-14 h-14 bg-[#EAF7F4] rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <CheckCircle className="w-7 h-7 text-[#3C8C68]" aria-hidden="true" />
+        <div className="w-14 h-14 bg-[#DDF3F1] rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[#BFD7D5]/40 shadow-sm">
+          <CheckCircle className="w-7 h-7 text-[#146C6E]" aria-hidden="true" />
         </div>
-        <h3 className="text-lg font-700 text-[#203234] mb-2" style={{ fontFamily: "var(--font-jakarta)" }}>Message received</h3>
-        <p className="text-sm text-[#5E7072] mb-4">We will respond within 1–2 business days. For urgent matters, please call us directly.</p>
-        <p className="text-xs text-[#8fa5a8] italic mb-4">Demo only — no data was sent.</p>
+        <h3 className="text-lg font-700 text-[#163334] mb-2" style={{ fontFamily: "var(--font-jakarta)" }}>Message received</h3>
+        <p className="text-sm text-[#4F6465] mb-4">We will respond within 1–2 business days. For urgent matters, please call us directly.</p>
+        <p className="text-xs text-[#7A8D8E] italic mb-4">Demo only — no data was sent.</p>
         <button
           onClick={() => setStatus("idle")}
-          className="px-4 py-2 bg-[#3C8D8B] text-white rounded-xl text-sm font-600 hover:bg-[#246967] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] focus-visible:ring-offset-2"
+          className="px-4 py-2 bg-[#146C6E] text-white rounded-xl text-sm font-600 hover:bg-[#0F595B] hover:translate-y-[-1px] active:translate-y-[0px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] focus-visible:ring-offset-2 shadow-md hover:shadow-lg"
         >
           Send another message
         </button>
@@ -70,8 +70,8 @@ export function ContactForm() {
       className="space-y-4"
     >
       <div>
-        <label htmlFor="contact-name" className="block text-sm font-600 text-[#203234] mb-1.5">
-          Name <span className="text-[#C85B5B]" aria-label="required">*</span>
+        <label htmlFor="contact-name" className="block text-sm font-600 text-[#163334] mb-1.5">
+          Name <span className="text-[#F47C6C]" aria-label="required">*</span>
         </label>
         <input
           id="contact-name"
@@ -86,8 +86,8 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-email" className="block text-sm font-600 text-[#203234] mb-1.5">
-          Email <span className="text-[#C85B5B]" aria-label="required">*</span>
+        <label htmlFor="contact-email" className="block text-sm font-600 text-[#163334] mb-1.5">
+          Email <span className="text-[#F47C6C]" aria-label="required">*</span>
         </label>
         <input
           id="contact-email"
@@ -102,7 +102,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-phone" className="block text-sm font-600 text-[#203234] mb-1.5">Phone (Optional)</label>
+        <label htmlFor="contact-phone" className="block text-sm font-600 text-[#163334] mb-1.5">Phone (Optional)</label>
         <input
           id="contact-phone"
           type="tel"
@@ -116,8 +116,8 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-subject" className="block text-sm font-600 text-[#203234] mb-1.5">
-          Subject <span className="text-[#C85B5B]" aria-label="required">*</span>
+        <label htmlFor="contact-subject" className="block text-sm font-600 text-[#163334] mb-1.5">
+          Subject <span className="text-[#F47C6C]" aria-label="required">*</span>
         </label>
         <input
           id="contact-subject"
@@ -131,8 +131,8 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-sm font-600 text-[#203234] mb-1.5">
-          Message <span className="text-[#C85B5B]" aria-label="required">*</span>
+        <label htmlFor="contact-message" className="block text-sm font-600 text-[#163334] mb-1.5">
+          Message <span className="text-[#F47C6C]" aria-label="required">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -146,16 +146,16 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <div className="p-4 bg-[#FEF2F2] border border-[#C85B5B]/30 rounded-xl flex items-start gap-3" role="alert">
-          <AlertCircle className="w-5 h-5 text-[#C85B5B] shrink-0" aria-hidden="true" />
-          <p className="text-sm text-[#991b1b]">Something went wrong. Please try again or call us directly.</p>
+        <div className="p-4 bg-[#FFF5F0] border border-[#F47C6C]/30 rounded-xl flex items-start gap-3" role="alert">
+          <AlertCircle className="w-5 h-5 text-[#F47C6C] shrink-0" aria-hidden="true" />
+          <p className="text-sm text-[#4F6465]">Something went wrong. Please try again or call us directly.</p>
         </div>
       )}
 
       <button
         type="submit"
         disabled={isSubmitting || status === "loading"}
-        className="w-full py-3 bg-[#3C8D8B] text-white rounded-xl font-600 text-sm hover:bg-[#246967] transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] focus-visible:ring-offset-2"
+        className="w-full py-3 bg-[#146C6E] text-white rounded-xl font-600 text-sm hover:bg-[#0F595B] hover:translate-y-[-1px] active:translate-y-[0px] transition-all duration-200 shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] focus-visible:ring-offset-2"
         aria-busy={isSubmitting || status === "loading"}
       >
         {(isSubmitting || status === "loading") ? (

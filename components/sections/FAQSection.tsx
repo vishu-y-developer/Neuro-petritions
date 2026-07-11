@@ -4,7 +4,7 @@ import { faqs } from "@/data/faqs";
 
 export function FAQSection() {
   return (
-    <section className="py-16 sm:py-20 bg-[#EAF7F4]/40" aria-labelledby="faq-heading">
+    <section className="py-16 sm:py-20 bg-[#F5FAF9] border-b border-[#DCE8E7]" aria-labelledby="faq-heading">
       <div className="container-clinic">
         <div className="mb-10">
           <SectionHeading

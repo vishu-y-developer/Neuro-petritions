@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SITE, CLINIC } from "@/lib/constants";
+import { Providers } from "./providers";
 
 const jakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -65,17 +66,19 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${jakartaSans.variable} ${inter.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#FCFDFD] text-[#203234] antialiased">
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <FloatingActions />
+    <html lang="en-IN" className={`${jakartaSans.variable} ${inter.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col bg-[#FFFDF9] text-[#4F6465] antialiased">
+        <Providers>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <FloatingActions />
+        </Providers>
       </body>
     </html>
   );

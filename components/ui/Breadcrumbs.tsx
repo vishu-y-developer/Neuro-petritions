@@ -20,16 +20,16 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
         return (
           <div key={index} className="flex items-center gap-1.5">
             {index > 0 && (
-              <ChevronRight className="w-3.5 h-3.5 text-[#8fa5a8]" aria-hidden="true" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#7A8D8E]" aria-hidden="true" />
             )}
             {isLast ? (
-              <span className="text-sm font-500 text-[#203234]" aria-current="page">
+              <span className="text-sm font-500 text-[#163334]" aria-current="page">
                 {item.label}
               </span>
             ) : (
               <Link
                 href={item.href!}
-                className="text-sm text-[#5E7072] hover:text-[#3C8D8B] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#3C8D8B] rounded"
+                className="text-sm text-[#4F6465] hover:text-[#146C6E] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#146C6E] rounded"
               >
                 {index === 0 ? (
                   <span className="flex items-center gap-1">

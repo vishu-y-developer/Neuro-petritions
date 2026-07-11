@@ -18,11 +18,11 @@ export default function DisclaimerPage() {
         breadcrumbs={[{ label: "Medical Disclaimer" }]}
         variant="peach"
       />
-      <section className="py-14 bg-white">
+      <section className="py-14 bg-[#FFFDF9] border-b border-[#DCE8E7]">
         <div className="container-clinic max-w-3xl">
-          <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-8">
-            <p className="text-sm text-red-800">
-              <strong>Portfolio Project:</strong> This is a fictional website. No real medical services are offered. All content is for demonstration purposes only.
+          <div className="bg-[#FFF5F0] border border-[#F47C6C]/20 rounded-xl p-4 mb-8">
+            <p className="text-sm text-[#4F6465]">
+              <strong className="text-[#F47C6C]">Portfolio Project:</strong> This is a fictional website. No real medical services are offered. All content is for demonstration purposes only.
             </p>
           </div>
 

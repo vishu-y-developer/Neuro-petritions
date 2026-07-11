@@ -25,7 +25,7 @@ export function FloatingActions() {
       {/* Call (mobile only) */}
       <a
         href={CLINIC.contact.phoneHref}
-        className="flex sm:hidden items-center justify-center w-12 h-12 bg-[#203234] text-white rounded-full shadow-lg hover:shadow-xl hover:bg-[#3C8D8B] transition-all duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] focus-visible:ring-offset-2"
+        className="flex sm:hidden items-center justify-center w-12 h-12 bg-[#163334] text-white rounded-full shadow-lg hover:shadow-xl hover:bg-[#146C6E] transition-all duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] focus-visible:ring-offset-2"
         aria-label={`Call clinic: ${CLINIC.contact.phone}`}
       >
         <Phone className="w-5 h-5" aria-hidden="true" />
@@ -34,7 +34,7 @@ export function FloatingActions() {
       {/* Book Appointment */}
       <Link
         href="/appointment"
-        className="group flex items-center gap-0 sm:gap-2 justify-center w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-2.5 bg-[#3C8D8B] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover:bg-[#246967] hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] focus-visible:ring-offset-2"
+        className="group flex items-center gap-0 sm:gap-2 justify-center w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-2.5 bg-[#146C6E] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover:bg-[#0F595B] hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] focus-visible:ring-offset-2"
         aria-label="Book an appointment"
       >
         <CalendarCheck className="w-5 h-5 shrink-0" aria-hidden="true" />

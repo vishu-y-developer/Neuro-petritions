@@ -36,24 +36,24 @@ export default function ResourcesPage() {
         variant="peach"
       />
 
-      <section className="py-12 sm:py-16 bg-[#FCFDFD]">
+      <section className="py-12 sm:py-16 bg-[#FFFDF9] border-b border-[#DCE8E7]">
         <div className="container-clinic">
           {/* Search and filter */}
           <div className="flex flex-col sm:flex-row gap-3 mb-8">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8fa5a8]" aria-hidden="true" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8D8E]" aria-hidden="true" />
               <input
                 type="search"
                 placeholder="Search articles..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-10 py-2.5 border border-[#DDEAE8] rounded-xl text-sm text-[#203234] placeholder:text-[#8fa5a8] focus:outline-none focus:ring-2 focus:ring-[#3C8D8B] focus:border-transparent bg-white"
+                className="w-full pl-10 pr-10 py-2.5 border border-[#DCE8E7] rounded-xl text-sm text-[#163334] placeholder:text-[#7A8D8E] focus:outline-none focus:ring-2 focus:ring-[#146C6E] focus:border-transparent bg-white shadow-sm"
                 aria-label="Search resources"
               />
               {search && (
                 <button
                   onClick={() => setSearch("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8fa5a8] hover:text-[#5E7072]"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7A8D8E] hover:text-[#4F6465]"
                   aria-label="Clear search"
                 >
                   <X className="w-4 h-4" />
@@ -65,10 +65,10 @@ export default function ResourcesPage() {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-2 text-xs font-600 rounded-xl border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] ${
+                  className={`px-3.5 py-2 text-xs font-600 rounded-xl border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] ${
                     activeCategory === cat
-                      ? "bg-[#3C8D8B] text-white border-[#3C8D8B]"
-                      : "bg-white text-[#5E7072] border-[#DDEAE8] hover:border-[#3C8D8B]/40 hover:text-[#3C8D8B]"
+                      ? "bg-[#146C6E] text-white border-[#146C6E] shadow-sm"
+                      : "bg-white text-[#4F6465] border-[#DCE8E7] hover:border-[#146C6E]/40 hover:text-[#146C6E] shadow-sm"
                   }`}
                   aria-pressed={activeCategory === cat}
                 >
@@ -99,16 +99,16 @@ export default function ResourcesPage() {
             </div>
           ) : (
             <div className="text-center py-16">
-              <div className="w-14 h-14 bg-[#EAF7F4] rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Search className="w-6 h-6 text-[#3C8D8B]" />
+              <div className="w-14 h-14 bg-[#DDF3F1] rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Search className="w-6 h-6 text-[#146C6E]" />
               </div>
-              <h3 className="text-base font-600 text-[#203234] mb-1" style={{ fontFamily: "var(--font-jakarta)" }}>No articles found</h3>
-              <p className="text-sm text-[#5E7072]">
+              <h3 className="text-base font-600 text-[#163334] mb-1" style={{ fontFamily: "var(--font-jakarta)" }}>No articles found</h3>
+              <p className="text-sm text-[#4F6465]">
                 Try a different search term or category.
               </p>
               <button
                 onClick={() => { setSearch(""); setActiveCategory("All"); }}
-                className="mt-3 text-sm font-600 text-[#3C8D8B] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] rounded"
+                className="mt-3 text-sm font-600 text-[#146C6E] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] rounded"
               >
                 Clear filters
               </button>
@@ -116,9 +116,9 @@ export default function ResourcesPage() {
           )}
 
           {/* Newsletter placeholder */}
-          <div className="mt-14 bg-gradient-to-br from-[#EAF7F4] to-[#EAF4FA] border border-[#DDEAE8] rounded-2xl p-8 text-center">
-            <h3 className="text-xl font-700 text-[#203234] mb-2" style={{ fontFamily: "var(--font-jakarta)" }}>Stay informed</h3>
-            <p className="text-sm text-[#5E7072] mb-5">
+          <div className="mt-14 bg-gradient-to-br from-[#FFF5F0] via-[#FFFDF9] to-[#EAF3FF] border border-[#DCE8E7] rounded-2xl p-8 text-center shadow-sm">
+            <h3 className="text-xl font-700 text-[#163334] mb-2" style={{ fontFamily: "var(--font-jakarta)" }}>Stay informed</h3>
+            <p className="text-sm text-[#4F6465] mb-5">
               Sign up to receive new parent guides and resources when they are published. No spam, unsubscribe at any time.
             </p>
             <form
@@ -130,17 +130,17 @@ export default function ResourcesPage() {
                 type="email"
                 required
                 placeholder="your@email.com"
-                className="flex-1 px-4 py-2.5 border border-[#DDEAE8] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#3C8D8B] bg-white"
+                className="flex-1 px-4 py-2.5 border border-[#DCE8E7] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#146C6E] text-[#163334] bg-white shadow-sm"
                 aria-label="Email address for newsletter"
               />
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-[#3C8D8B] text-white rounded-xl text-sm font-600 hover:bg-[#246967] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C8D8B] focus-visible:ring-offset-2"
+                className="px-5 py-2.5 bg-[#146C6E] text-white rounded-xl text-sm font-600 hover:bg-[#0F595B] hover:translate-y-[-1px] active:translate-y-[0px] transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146C6E] focus-visible:ring-offset-2 shadow-md hover:shadow-lg"
               >
                 Subscribe
               </button>
             </form>
-            <p className="text-xs text-[#8fa5a8] mt-3 italic">Newsletter backend not yet connected — demo only.</p>
+            <p className="text-xs text-[#7A8D8E] mt-3 italic">Newsletter backend not yet connected — demo only.</p>
           </div>
         </div>
       </section>
